@@ -16,6 +16,11 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(glfw)
 #
+FetchContent_Declare(
+  glm
+  GIT_REPOSITORY https://github.com/g-truc/glm.git
+)
+FetchContent_MakeAvailable(glm)
 
 set(SDRAW_DIRECTORIES
   "${DIRECTORY}"
@@ -31,13 +36,15 @@ target_include_directories(glad PRIVATE
 
 set(Sdraw_sources
   ${DIRECTORY}/application/src/main_window.cpp
+  ${DIRECTORY}/application/src/paper.cpp
+  ${DIRECTORY}/application/src/brush.cpp
 )
 add_executable(Sdraw_proj 
     ${DIRECTORY}/Application/src/main.cpp
     ${Sdraw_sources}
 )
 
-target_link_libraries(Sdraw_proj glfw glad
+target_link_libraries(Sdraw_proj glfw glad glm
   GLCPP_GRAPHIC_LIBRARY
 )
 target_include_directories(Sdraw_proj PRIVATE
